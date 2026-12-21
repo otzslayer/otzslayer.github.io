@@ -1,7 +1,6 @@
 import { TocMobile as mobile } from './toc/toc-mobile';
 import { TocDesktop as desktop } from './toc/toc-desktop';
-
-const desktopMode = matchMedia('(min-width: 1290px)');
+import { panelMode as desktopMode } from './panel-mode';
 
 function refresh(e) {
   if (e.matches) {
@@ -30,7 +29,7 @@ function init() {
   const $tocWrapper = document.getElementById('toc-wrapper');
   $tocWrapper.classList.remove('invisible');
 
-  desktopMode.onchange = refresh;
+  desktopMode.addEventListener('change', refresh);
 }
 
 export { init as initToc };

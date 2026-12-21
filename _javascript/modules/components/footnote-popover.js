@@ -6,7 +6,10 @@
  * - 터치 화면(hover: none): 번호를 누르면 이동하지 않고 띄우며, 바깥을 누르거나 스크롤하면 닫는다.
  *
  * 각주에 그림과 링크가 있으면 그대로 복사해 보여 준다.
+ * 여백 각주가 보이는 넓은 화면에서는 띄우지 않는다. margin-notes.js 참고.
  */
+import { cloneFootnote } from './footnote-clone';
+import { panelMode } from './panel-mode';
 
 const GAP = 8; // 번호와 메모 사이 간격(px)
 const EDGE = 12; // 화면 가장자리와 메모 사이 최소 간격(px)
@@ -79,30 +82,15 @@ export function initFootnotePopover() {
 
   const show = (ref) => {
     clearTimeout(hideTimer);
-    if (current === ref) return;
+    if (panelMode.matches || current === ref) return;
 
-    const note = document.getElementById(decodeURIComponent(ref.hash.slice(1)));
-    if (!note) return;
+    const content = cloneFootnote(ref, hide);
+    if (!content) return;
 
-    const clone = note.cloneNode(true);
-    clone.querySelectorAll('a.reversefootnote').forEach((a) => a.remove());
-    clone.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
-
-    // 복사한 그림 링크에는 GLightbox가 붙어 있지 않으므로 원래 각주의 링크를 대신 누른다.
-    const originals = note.querySelectorAll('a.popup');
-    clone.querySelectorAll('a.popup').forEach((a, i) => {
-      a.addEventListener('click', (e) => {
-        e.preventDefault();
-        hide();
-        originals[i]?.click();
-      });
-    });
-
-    clone.querySelectorAll('img').forEach((img) => {
+    box.replaceChildren(...content);
+    box.querySelectorAll('img').forEach((img) => {
       img.addEventListener('load', place, { once: true });
     });
-
-    box.replaceChildren(...clone.childNodes);
     box.hidden = false;
     shownAt = performance.now();
     current?.removeAttribute('aria-describedby');
@@ -127,7 +115,7 @@ export function initFootnotePopover() {
     });
     ref.addEventListener('blur', hideSoon);
     ref.addEventListener('click', (e) => {
-      if (!touchOnly.matches) return;
+      if (!touchOnly.matches || panelMode.matches) return;
       e.preventDefault();
       if (current === ref) {
         if (performance.now() - shownAt > TAP_GRACE) hide();
@@ -163,6 +151,7 @@ export function initFootnotePopover() {
   });
 
   window.addEventListener('resize', place);
+  panelMode.addEventListener('change', hide);
   window.addEventListener(
     'scroll',
     () => {

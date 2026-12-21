@@ -36,3 +36,7 @@
 - [x] 1290~1350px 정도에서 맨 위로 버튼이 ToC 패널 열 아래쪽과 가로 위치가 겹침. ToC가 짧아 실제로 가리는 일은 드묾 (4be0db1) → 1290~1439px에서는 본문과 패널 사이 여백에 둠 (f7cb74c)
 - [x] 글 본문 이미지의 `alt` 누락 64건. 글마다 설명 문구를 써야 해서 별도 작업으로 남김. 이 때문에 `tools/test.sh`는 아직 실패함 → HTML img 태그에 `alt=""` 추가. `tools/test.sh` 통과 (071b1e5)
 - [ ] 375px에서 중첩 목록 안의 인라인 수식 3개가 끊을 자리가 없어 가로 스크롤을 만듦 (`cs224w-05`, `shapley-value-for-interpretable-ml`, `ab-test`). 수식을 블록으로 바꾸거나 글 내용을 고쳐야 함
+
+## 여백 각주
+
+- [ ] `npm test`가 `_sass/base/_base.scss`의 `.clap-count-home` 안 주석 앞에 빈 줄이 없어 실패함 (stylelint `comment-empty-line-before`). ca165455에서 들어온 줄이고 여백 각주와 관련 없음

@@ -359,7 +359,9 @@ header {
     content: '';
     position: fixed;
     bottom: 0;
-    width: 15%;
+
+    /* 본문 쪽으로 넘어가 글자를 가리지 않도록 패널에서 본문 쪽 여백을 뺀 폭만 쓴다. */
+    width: calc(#{v.$panel-width} - 1rem);
     height: 2.25rem;
     margin-left: -1px;
     background: linear-gradient(transparent, var(--main-bg) 70%);
@@ -539,24 +541,68 @@ h4 {
   }
 }
 
-/* 본문 각주 번호 옆에 띄우는 메모 상자. _javascript/modules/components/footnote-popover.js가 body 끝에 만든다.
-   각주 영역과 같은 글자 크기를 쓴다. .reading-font 밖에 있으므로 읽기 글꼴 변수를 직접 써서 Serif 토글을 따라간다. */
+/* 여백 각주. _javascript/modules/components/margin-notes.js가 본문 열 오른쪽에 만들고 각주마다 top을 정한다.
+   인쇄할 때는 각주 목록을 쓰므로 screen에서만 보인다. */
+#margin-notes {
+  display: none;
+
+  @media screen {
+    @include bp.gte(v.$panel-breakpoint) {
+      display: block;
+      position: relative;
+
+      /* 1290px에서는 ToC 패널과 같은 폭이고, 화면이 넓어지면 오른쪽 열 끝에 1rem을 남기고 상한까지 늘어난다. */
+      width: clamp(#{v.$panel-width}, 100% - 1rem, #{v.$margin-note-max-width} + #{v.$margin-note-gap});
+      max-width: 100%;
+    }
+  }
+}
+
+.has-margin-notes .footnotes {
+  @media screen {
+    @include bp.gte(v.$panel-breakpoint) {
+      display: none;
+    }
+  }
+}
+
+.margin-note {
+  position: absolute;
+  left: v.$margin-note-gap;
+  right: 0;
+  overflow-wrap: anywhere;
+  border-radius: v.$radius-sm;
+  transition: background-color 0.15s ease-out, box-shadow 0.15s ease-out;
+
+  /* 본문의 번호를 가리키거나 누른 각주. 글자 위치가 바뀌지 않도록 padding 대신 그림자로 배경을 넓힌다. */
+  &.is-active {
+    background-color: var(--footnote-target-bg);
+    box-shadow: 0 0 0 0.375rem var(--footnote-target-bg);
+  }
+}
+
+/* 본문 각주 번호 옆에 띄우는 메모 상자. _javascript/modules/components/footnote-popover.js가 body 끝에 만든다. */
 .footnote-popover {
   position: absolute;
-  font-family: var(--reading-font);
   z-index: 1050;
   width: max-content;
   max-width: min(26rem, calc(100vw - 1.5rem));
   max-height: 50vh;
   overflow: auto;
   padding: 0.75rem 1rem;
-  font-size: 0.875rem;
-  line-height: 1.6;
-  color: var(--text-color);
   background: var(--card-bg);
   border: 1px solid var(--main-border-color);
   border-radius: v.$radius-sm;
   box-shadow: var(--card-shadow);
+}
+
+/* 각주 목록과 같은 글자 크기를 쓴다. .reading-font 밖에 있으므로 읽기 글꼴 변수를 직접 써서 Serif 토글을 따라간다. */
+.footnote-popover,
+.margin-note {
+  font-family: var(--reading-font);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-color);
 
   > p {
     margin: 0;

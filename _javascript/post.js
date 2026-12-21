@@ -7,7 +7,8 @@ import {
   initClipboard,
   initToc,
   loadMermaid,
-  initFootnotePopover
+  initFootnotePopover,
+  initMarginNotes
 } from './modules/components';
 
 loadImg();
@@ -19,4 +20,5 @@ initClipboard();
 initTopbar();
 loadMermaid();
 initFootnotePopover();
+initMarginNotes();
 basic();

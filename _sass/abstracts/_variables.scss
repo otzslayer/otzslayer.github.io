@@ -74,17 +74,19 @@ $search-max-width: 200px !default;
 $footer-height: 5rem !default;
 $footer-height-large: 6rem !default; /* screen width: < 850px */
 
-/* 본문 열은 화면 가운데에 놓고 ToC 패널은 그 오른쪽 여백에 놓는다.
+/* 본문 열은 화면 가운데에 놓고 ToC 패널은 왼쪽 여백에, 여백 각주는 오른쪽 여백에 놓는다.
    본문 열의 왼쪽 끝은 calc((100% - $reading-column-width) / 2)이고 글자는 $reading-padding만큼 안쪽에서 시작한다. */
 $reading-width: 720px !default;
 $reading-padding: 1.5rem !default;
 $reading-column-width: calc(#{$reading-width} + #{$reading-padding} * 2) !default;
 $panel-width: 260px !default;
+$margin-note-gap: 1rem !default; /* 본문 열과 여백 각주 사이 */
+$margin-note-max-width: 290px !default;
 
 /* 본문 열(768px)과 양쪽 패널 폭(260px × 2)이 들어가는 화면 폭.
    이보다 좁으면 패널을 숨기고 ToC 팝업 버튼을 쓴다.
    계산값은 1288px이지만 #28 티켓이 정한 "약 1290px"을 그대로 써서 2px 여유가 있다.
-   _javascript/modules/components/toc.js와 assets/js/dist/post.min.js의 matchMedia 값과 같아야 한다. */
+   _javascript/modules/components/panel-mode.js와 assets/js/dist/post.min.js의 matchMedia 값과 같아야 한다. */
 $panel-breakpoint: 1290px !default;
 $radius-sm: 6px !default;
 $radius-lg: 10px !default;

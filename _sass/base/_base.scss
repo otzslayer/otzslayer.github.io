@@ -434,7 +434,7 @@ mjx-container {
       flex-wrap: nowrap;
     }
 
-    /* ToC 패널이 보이는 폭에서도 화면 폭을 다 쓴다. 그래야 오른쪽 열 폭이 본문 열 오른쪽에 남은 폭과 같아져
+    /* ToC 패널이 보이는 폭에서도 화면 폭을 다 쓴다. 그래야 양쪽 열 폭이 본문 열 양옆에 남은 폭과 같아져
        패널 폭 상한을 max-width: 100%로 걸 수 있다. 아래 #panel-wrapper 주석 참고. */
     @include bp.gte(v.$panel-breakpoint) {
       @include mx.max-w-100;
@@ -451,9 +451,9 @@ mjx-container {
   @include mx.ml-mr(0);
 }
 
-/* 본문과 꼬리 영역은 가운데 열에 놓고, ToC 패널은 오른쪽 열(본문 오른쪽 여백)에 놓는다.
+/* 본문과 꼬리 영역은 가운데 열에 놓고, ToC 패널은 왼쪽 열(본문 왼쪽 여백)에 놓는다.
    양쪽 열의 폭이 같아서 패널이 있든 없든 본문 열은 화면 가운데에 놓인다.
-   패널이 보이는 폭에서는 컨테이너가 화면 폭을 다 써서 오른쪽 열 폭이 본문 열 오른쪽 여백과 같다. */
+   패널이 보이는 폭에서는 컨테이너가 화면 폭을 다 써서 양쪽 열 폭이 본문 열 양옆 여백과 같다. */
 #main-wrapper > .container > .row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, v.$reading-column-width) minmax(0, 1fr);
@@ -463,8 +463,14 @@ mjx-container {
     grid-column: 2;
   }
 
+  /* HTML에서는 본문 뒤에 있어서 행을 정하지 않으면 본문 다음 행으로 내려간다. */
   > #panel-wrapper {
-    grid-column: 3;
+    grid-area: 1 / 1;
+    justify-self: end;
+  }
+
+  > #margin-notes {
+    grid-area: 1 / 3;
   }
 }
 
@@ -481,12 +487,12 @@ mjx-container {
   }
 }
 
-/* 미디어 쿼리 폭은 클래식 스크롤바(15px)까지 포함해서 $panel-breakpoint 바로 위에서는 오른쪽 열이 패널보다 좁아
-   패널이 최대 7px 넘쳤다. 오른쪽 열 폭을 상한으로 둔다. */
+/* 미디어 쿼리 폭은 클래식 스크롤바(15px)까지 포함해서 $panel-breakpoint 바로 위에서는 바깥쪽 열이 패널보다 좁아
+   패널이 최대 7px 넘쳤다. 열 폭을 상한으로 둔다. */
 #main-wrapper #panel-wrapper {
   width: v.$panel-width;
   max-width: 100%;
-  padding: 0 0 0 1rem;
+  padding: 0 1rem 0 0;
 }
 
 #tail-wrapper {
