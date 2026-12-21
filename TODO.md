@@ -39,4 +39,4 @@
 
 ## 여백 각주
 
-- [ ] `npm test`가 `_sass/base/_base.scss`의 `.clap-count-home` 안 주석 앞에 빈 줄이 없어 실패함 (stylelint `comment-empty-line-before`). ca165455에서 들어온 줄이고 여백 각주와 관련 없음
+- [x] `npm test`가 `_sass/base/_base.scss`의 `.clap-count-home` 안 주석 앞에 빈 줄이 없어 실패함 (stylelint `comment-empty-line-before`). ca165455에서 들어온 줄이고 여백 각주와 관련 없음 → 빈 줄 추가. `npm test` 통과
