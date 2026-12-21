@@ -1,0 +1,53 @@
+/* 형광펜 스타일. 색과 그림은 themes/_light.scss와 _dark.scss의 --marker-* 변수에 있다. */
+
+/* 자국이 글자보다 조금 넓게 그려지도록 여백을 주고 같은 크기의 음수 여백으로 글자 위치를 지킨다. */
+@mixin box {
+  margin: 0 -0.3em;
+
+  /* 세로 여백은 글자 상자가 낮은 Pretendard에서 자국 두께를 원본과 맞추려고 넣는다. */
+  padding: 0.15em 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@mixin stroke {
+  background: var(--marker-stroke) 0 100% / 100% 96% no-repeat;
+
+  /* 자국이 옆 글자 위로 겹쳐도 글자가 가려지지 않게 한다. */
+  mix-blend-mode: var(--marker-blend);
+}
+
+/* 글에서는 ==글==로 쓴다. _plugins/kramdown-highlight.rb가 mark로 바꾼다. */
+mark {
+  @include box;
+  @include stroke;
+
+  color: inherit;
+}
+
+/* 본문 링크. 각주 번호와 이미지 링크는 글자가 아니거나 너무 작아서 제외한다.
+   여백은 hover 전부터 넣어 둔다. hover할 때 넣으면 줄바꿈 위치가 달라져 글이 흔들린다. */
+.reading-font a:not(.img-link):not(.popup):not(.anchor):not(.footnote):not(.reversefootnote):not(:has(img)) {
+  @include box;
+
+  /* border-bottom 밑줄은 여백만큼 옆과 아래로 밀려나므로 글자에 붙는 밑줄로 바꾼다. */
+  border-bottom: 0;
+  text-decoration: underline 1px var(--link-underline-color);
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.3em;
+
+  /* 터치 기기에서는 탭한 뒤 hover 상태가 남으므로 제외한다. */
+  @media (hover: hover) {
+    &:hover {
+      @include stroke;
+
+      color: var(--text-color) !important;
+      text-decoration-color: transparent;
+    }
+  }
+}
+
+::selection {
+  background: var(--marker-selection);
+  color: var(--text-color);
+}

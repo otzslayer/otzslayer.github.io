@@ -1,8 +1,9 @@
 @use 'tint' as *;
+@use 'marker';
 
 /* 다크 테마도 라이트와 같은 구조로 배경, 글씨, 링크 세 가지 기준색만
    리터럴로 두고 나머지 보조색은 tint 함수로 만든다.
-   예외는 콜아웃 네 종류의 색과 코드 구문 강조 색이다.
+   예외는 콜아웃 네 종류의 색, 형광펜 색, 코드 구문 강조 색이다.
    글씨색으로 그림자를 그리면 빛이 번진 것처럼 보여서 그림자는 끈다.
    배경과 글씨는 eugeneyan.com 다크 테마 값을 따른다. 예전 값(#1c1a17, #b8b4ac)은 본문 대비가 8.4:1이라 글씨가 흐려 보였다.
    대비: 본문 11.8:1, 링크 6.2:1, 흐린 글씨(72%) 7.0:1.
@@ -83,6 +84,11 @@
   --prompt-info-icon-color: #3d9be9;
   --prompt-warning-icon-color: rgb(255 165 0 / 80%);
   --prompt-danger-icon-color: #ef5350;
+
+  /* Marker: 하이라이트, 본문 링크 hover, 드래그 선택 영역 */
+  --marker-stroke: #{marker.stroke('827430', '6b5f23', '776a27', '1.8 0 0 0 0.16')};
+  --marker-blend: lighten;
+  --marker-selection: #776a27;
 
   /* Tags */
   --search-tag-bg: #{fg-solid(7%)};

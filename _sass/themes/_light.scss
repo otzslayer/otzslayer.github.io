@@ -1,8 +1,9 @@
 @use 'tint' as *;
+@use 'marker';
 
 /* 라이트 테마는 배경, 글씨, 링크 세 가지 기준색만 리터럴로 둔다.
    나머지 보조색은 tint 함수로 글씨색의 투명도만 바꿔 만든다.
-   예외는 콜아웃 네 종류의 색과 코드 구문 강조 색이다.
+   예외는 콜아웃 네 종류의 색, 형광펜 색, 코드 구문 강조 색이다.
    대비: 본문 17.4:1, 링크 6.9:1, 흐린 글씨(80%) 9.2:1.
    구문 강조 색은 코드 배경(#f6f6f6) 대비 4.5:1 이상이고 회색은 무채색으로 맞췄다. */
 @mixin styles {
@@ -77,6 +78,11 @@
   --prompt-info-icon-color: #1059a8;
   --prompt-warning-icon-color: #9c5300;
   --prompt-danger-icon-color: #b62a3c;
+
+  /* Marker: 하이라이트, 본문 링크 hover, 드래그 선택 영역 */
+  --marker-stroke: #{marker.stroke('ffdc38', 'ffe870', 'ffe14d', '3.4 0 0 0 -0.62')};
+  --marker-blend: darken;
+  --marker-selection: #ffe14d;
 
   /* Tags */
   --tag-hover: #{fg-solid(10%)};
